@@ -13,26 +13,24 @@ export default function RegisterPage() {
   const navigate = useNavigate();
 
   async function register() {
+
+    if(password !== confirmPassword){
+      toast.error("Passwords do not match.");
+      return;
+    }
     try {
       const response = await axios.post(
-        import.meta.env.VITE_API_URL + "/api/users/register",
+        import.meta.env.VITE_API_URL + "/api/users/",
         {
           email: email,
           password: password,
+          firstName: firstName,
+          lastName: lastName,
         }
       );
-
-      localStorage.setItem("token", response.data.token);
-
-      const user = response.data.user;
-      if (user.role == "admin") {
-        navigate("/admin");
-        toast.success("Login successful!");
-      } else {
-        navigate("/");
-        toast.success("Login successful!");
-      }
-    } catch (e) {
+      toast.success("Registration successful! Please log in.");
+      navigate("/login");
+    }catch (e) {
       console.error("Login failed:", e);
       toast.error("Login failed. Please check your credentials.");
     }
