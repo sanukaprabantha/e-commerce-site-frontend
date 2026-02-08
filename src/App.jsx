@@ -7,6 +7,7 @@ import HomePage from './pages/homePage'
 import TestPage from './pages/testPage'
 import LoginPage from './pages/loginPage'
 import { Toaster } from 'react-hot-toast'
+import RegisterPage from './pages/registerPage'
 
 function App() {
  
@@ -18,7 +19,7 @@ function App() {
         <Routes path="/">
           <Route path="/*" element={<HomePage/>}/>
           <Route path="/login" element={<LoginPage/>}/>
-          <Route path="/register" element={<h1>Register page</h1>}/>
+          <Route path="/register" element={<RegisterPage/>}/>
           <Route path="/admin/*" element={<AdminPage/>}/>
           <Route path="/test" element={<TestPage/>}/>
         </Routes>

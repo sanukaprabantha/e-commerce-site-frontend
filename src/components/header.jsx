@@ -3,6 +3,7 @@ import { IoCartOutline } from "react-icons/io5";
 import { MdMenu } from "react-icons/md";
 import { Link } from "react-router-dom";
 import UserData from "./userData";
+import UserDataMobile from "./userDataMobile";
 export default function Header()
 {
     
@@ -34,11 +35,16 @@ export default function Header()
                                 
                                 
                             </div>
-                             <div className="lg:hidden  h-full w-[200px] flex absolute justify-center items-center gap-[60px] text-l left-0 flex-col  ">
+                            
+                             <div className="lg:hidden mb-[100px] h-full w-[200px] flex absolute justify-center items-center gap-[60px] text-l left-0 flex-col relative mt-15 ">
                                 <a href="/">Home</a>
                                 <a href="/products">Products</a>
                                 <a href="/about">About</a> 
                                 <a href="/contact">Contact</a>
+                                <div className="lg:hidden flex w-[300px] flex ml-[60px] mt-[20px] left-0 justify-center items-center gap-4">
+                                    <UserDataMobile/>
+                                </div>
+                               
                             </div>
                         </div>
                     </div>

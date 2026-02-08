@@ -55,7 +55,7 @@ export default function UserData() {
             <option value=""></option>
             <option>Account Settings</option>
             <option>Orders</option>
-            <option>Logout</option>
+            <option className="text-red-500">Logout</option>
           </select>
         </div>
       )}
