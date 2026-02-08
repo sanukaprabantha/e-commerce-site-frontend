@@ -1,3 +1,4 @@
+import { useGoogleLogin } from "@react-oauth/google";
 import axios from "axios";
 import { useState } from "react";
 import toast from "react-hot-toast";
@@ -7,6 +8,22 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
+  const googleLogin = useGoogleLogin({
+    onSuccess:(res)=>{
+        axios.post(import.meta.env.VITE_API_URL + "/api/users/googlelogin",{
+            token:res.access_token
+          }).then(res => {
+            localStorage.setItem("token", res.data.token);
+            toast.success("Login successful!");
+            const user = res.data.user;
+            if (user.role == "admin") {
+              navigate("/admin");
+            } else {
+              navigate("/");
+            }
+          })
+    },})
+
 
   async function login() {
     try {
@@ -109,6 +126,13 @@ export default function LoginPage() {
             className="w-full h-12 rounded-xl bg-accent text-secondary font-semibold text-lg shadow-lg hover:bg-accent/80 hover:scale-[1.02] active:scale-95 transition-all"
           >
             Login
+          </button>
+
+          <button
+            onClick={googleLogin}
+            className="w-full h-12 rounded-xl bg-accent text-secondary font-semibold text-lg shadow-lg hover:bg-accent/80 hover:scale-[1.02] active:scale-95 transition-all"
+          >
+            Google Login
           </button>
 
           {/* Divider */}
