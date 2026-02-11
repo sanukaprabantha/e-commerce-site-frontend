@@ -9,6 +9,7 @@ import AdminOrdersPage from "./adminOrdersPage";
 import { useEffect, useState } from "react";
 import { Loader } from "../components/loader";
 import axios from "axios";
+import AdminUsersPage from "./usersPage";
 
 
 export default function AdminPage()
@@ -78,6 +79,7 @@ export default function AdminPage()
                         <Route path="/orders" element={<AdminOrdersPage/>}/>  
                         <Route path="/addProduct" element={<AddProductPage/>}/>
                         <Route path="/updateProduct" element={<UpdateProductPage/>}/>
+                        <Route path="/users" element={<AdminUsersPage/>}/>
                     </Routes>:<Loader/>}
                 </div>
                 
