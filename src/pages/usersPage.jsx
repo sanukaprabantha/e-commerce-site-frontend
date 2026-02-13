@@ -4,6 +4,7 @@ import { FaEdit, FaRegPlusSquare, FaRegTrashAlt } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import { Loader } from "../components/loader";
 import toast from "react-hot-toast";
+import { MdOutlineAdminPanelSettings, MdOutlineVerifiedUser } from "react-icons/md";
 
 function UserBlockConfirm(props){
   const email=props.email;
@@ -89,13 +90,7 @@ export default function AdminUsersPage() {
         //prop comes as a close function in call of component
         isBlockConfirmVisible && <UserBlockConfirm refresh={() => setIsLoading(true)} email={userToBlock.email}  close={() => setIsBlockConfirmVisible(false)} />
        }
-      <Link
-        to="/admin/addProduct"
-        className="fixed right-[50px] bottom-[50px] text-5xl"
-      >
-        <FaRegPlusSquare className="hover:text-accent" />
-      </Link>
-
+      
       <div className="w-full bg-white rounded-xl shadow-md border border-accent/30 overflow-hidden">
         <div className="px-6 py-4 bg-secondary text-primary text-lg font-semibold">
           <h1 className="text-lg font-semibold text-secondary">Users</h1>
