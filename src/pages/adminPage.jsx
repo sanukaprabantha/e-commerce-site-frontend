@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { Loader } from "../components/loader";
 import axios from "axios";
 import AdminUsersPage from "./usersPage";
+import toast from "react-hot-toast";
 
 
 export default function AdminPage()
@@ -24,10 +25,10 @@ export default function AdminPage()
         if(!token)
         {
             toast.error("Please login to access admin panel.");
-            navigaate("/login");
+            navigate("/login");
             return;
         }
-        axios.get(import.meta.env.VITE_API_URL+"/api/auth/me",{
+        axios.get(import.meta.env.VITE_API_URL+"/api/users/me",{
             headers:{
                 Authorization:`Bearer ${token}`,
             },
@@ -75,7 +76,6 @@ export default function AdminPage()
                     {userLoaded?<Routes path="/">
                         <Route path="/" element={<h1>Dashboard</h1>}/>
                         <Route path="/products" element={<AdminProductPage/>}/>
-                        <Route path="/users" element={<h1>Users</h1>}/>
                         <Route path="/orders" element={<AdminOrdersPage/>}/>  
                         <Route path="/addProduct" element={<AddProductPage/>}/>
                         <Route path="/updateProduct" element={<UpdateProductPage/>}/>
