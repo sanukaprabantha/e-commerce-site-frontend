@@ -120,8 +120,9 @@ export default function AdminUsersPage() {
                 >
                   <td className="py-3">
                     <img
-                      src={user.images}
-                      className="w-16 h-16 rounded-lg object-cover mx-auto shadow"
+                      src={user.image}
+                      referrerPolicy="no-referref"
+                      className={"w-16 h-16 rounded-full object-cover mx-auto shadow border-2" +(user.isBlock ? "border-red-500" : "border-green-500")}
                       alt={user.firstName}
                     />
                   </td>
